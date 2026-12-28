@@ -14,6 +14,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Chiave di firma
+        env:
+          FIRMA: ${{ secrets.FIRMA }}
+        run: |
+          test -n "$FIRMA" || { echo "Manca il secret FIRMA"; exit 1; }
+          echo "$FIRMA" | tr -d ' \r\n' | base64 -d > firma.keystore
       - run: npm install
       - run: node prepara.js web
       - run: npx cap add android
